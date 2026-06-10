@@ -1,0 +1,48 @@
+<nav class="tiny-navbar" data-controller="navbar">
+
+  <div class="nav-container">
+
+    <%= link_to root_path, class: "logo" do %>
+      🌟 TinyStars
+    <% end %>
+
+    <button
+      class="menu-toggle"
+      data-action="click->navbar#toggle">
+      ☰
+    </button>
+
+    <div
+      class="nav-links"
+      data-navbar-target="menu">
+
+      <%= link_to "Home", root_path, class: "nav-link" %>
+
+      <% if user_signed_in? %>
+
+        <%= link_to "Dashboard",
+                    "#",
+                    class: "nav-link" %>
+
+        <%= button_to "Logout",
+                      destroy_user_session_path,
+                      method: :delete,
+                      class: "logout-btn" %>
+
+      <% else %>
+
+        <%= link_to "Login",
+                    new_user_session_path,
+                    class: "login-btn" %>
+
+        <%= link_to "Sign Up",
+                    new_user_registration_path,
+                    class: "signup-btn" %>
+
+      <% end %>
+
+    </div>
+
+  </div>
+
+</nav>

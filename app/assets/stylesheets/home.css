@@ -1,0 +1,154 @@
+.hero-section {
+  min-height: 100vh;
+
+  background: linear-gradient(
+    to bottom,
+    #87CEEB,
+    #BFEFFF
+  );
+
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cloud {
+  position: absolute;
+
+  width: 180px;
+  height: 60px;
+
+  background: white;
+  border-radius: 100px;
+
+  opacity: 0.8;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 70px;
+  height: 70px;
+  top: -30px;
+  left: 20px;
+}
+
+.cloud::after {
+  width: 90px;
+  height: 90px;
+  top: -45px;
+  right: 20px;
+}
+
+.cloud {
+
+  animation: moveCloud 10s linear infinite;
+}
+
+.cloud-1 {
+  top: 10%;
+  left: -250px;
+
+  animation: moveCloud 30s linear infinite;
+}
+
+.cloud-2 {
+  top: 25%;
+  left: -300px;
+
+  animation: moveCloud 45s linear infinite;
+}
+
+.cloud-3 {
+  top: 40%;
+  left: -200px;
+
+  animation: moveCloud 35s linear infinite;
+}
+
+@keyframes moveCloud {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(1600px);
+  }
+}
+
+.star {
+  position: absolute;
+
+  width: 8px;
+  height: 8px;
+
+  background: white;
+  border-radius: 50%;
+
+  animation: twinkle 2s infinite;
+}
+
+@keyframes twinkle {
+  0%,100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.rainbow {
+  font-size: 5rem;
+
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animals {
+  font-size: 4rem;
+
+  margin-top: 40px;
+}
+
+.cloud {
+  cursor: pointer;
+}
+
+.popped {
+
+  transform: scale(1.5);
+
+  opacity: 0;
+
+  transition: all 0.4s ease;
+}
+
+@media (max-width: 768px) {
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .rainbow {
+    font-size: 3rem;
+  }
+
+  .animals {
+    font-size: 2.5rem;
+  }
+
+}

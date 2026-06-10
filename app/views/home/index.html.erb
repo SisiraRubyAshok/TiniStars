@@ -1,0 +1,53 @@
+
+
+  <div class="cloud cloud-1" data-controller="cloud"
+  data-action="click->cloud#pop" ></div>
+  <div class="cloud cloud-2" data-controller="cloud"
+  data-action="click->cloud#pop"></div>
+  <div class="cloud cloud-3" data-controller="cloud"
+  data-action="click->cloud#pop"></div>
+  <div id="cloud-container">
+    <div
+        class="cloud cloud-1"
+        data-controller="cloud"
+        data-action="click->cloud#pop">
+    </div>
+  </div>
+
+  <div class="stars">
+    <% 15.times do %>
+      <span class="star"></span>
+    <% end %>
+  </div>
+
+  <div class="hero-content">
+
+    <div class="rainbow">🌈</div>
+
+    <h1 class="hero-title">
+      🌟 TinyStars 🌟
+    </h1>
+
+    <p class="hero-subtitle">
+      Learn, Play & Grow Together
+    </p>
+
+    <div class="hero-buttons">
+      <%= link_to "Sign Up",
+                  new_user_registration_path,
+                  class: "btn btn-warning btn-lg" %>
+
+      <%= link_to "Login",
+                  new_user_session_path,
+                  class: "btn btn-light btn-lg" %>
+    </div>
+
+    <div class="animals">
+      🐰 🐻 🦊
+    </div>
+
+  </div>
+  <audio id="pop-sound">
+    <source src="/sound/pop.mp3" type="audio/mpeg">
+  </audio>
+
